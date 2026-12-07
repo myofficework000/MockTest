@@ -22,9 +22,9 @@ class ListViewModel(private val repository: Repository) : ViewModel() {
                 response: Response<List<MockData>>
             ) {
                 if (response.isSuccessful) {
-                    mockLiveData.postValue(response.body())
-                    processing.postValue(false)
+                    response.body()?.let { mockLiveData.postValue(it) }
                 }
+                processing.postValue(false)
             }
 
             override fun onFailure(call: Call<List<MockData>>, t: Throwable) {
